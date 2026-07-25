@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* 1. VARIABLES DEL PROYECTO VÉRTICE ADVISORY */
+:root {
+  --carbon: #090909;
+  --soft-black: #111111;
+  --cement: #a7a7a7;
+  --light-grey: #e5e5e3;
+  --warm-white: #f5f4f0;
+  --main-red: #f22222;
+  --dark-red: #a90f16;
+}
+
+@theme inline  {
+  --color-carbon: var(--carbon);
+  --color-soft-black: var(--soft-black);
+  --color-cement: var(--cement);
+  --color-light-grey: var(--light-grey);
+  --color-warm-white: var(--warm-white);
+  --color-main-red: var(--main-red);
+  --color-dark-red: var(--dark-red);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* ==========================================
+   CONFIGURACIÓN EDITORIAL PREMIUM
+   ========================================== */
+
+body {
+  background: var(--carbon);
+  color: var(--warm-white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Selección de texto en color rojo estratégico */
+::selection {
+  background: rgba(242, 34, 34, 0.3); /* main-red transparente */
+  color: #ffffff;
+}
+::-moz-selection {
+  background: rgba(242, 34, 34, 0.3);
+  color: #ffffff;
+}
+
+/* Barra de scroll minimalista y arquitectónica */
+::-webkit-scrollbar {
+  width: 6px; 
+}
+::-webkit-scrollbar-track {
+  background: var(--carbon); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--dark-red);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--main-red);
+}
+
+/* ==========================================
+   REGLAS PARA LENIS
+   ========================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Ajustes de accesibilidad (Movimiento reducido) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
